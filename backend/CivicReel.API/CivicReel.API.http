@@ -1,0 +1,29 @@
+@CivicReel.API_HostAddress = http://localhost:5289
+@documentId = 00000000-0000-0000-0000-000000000000
+
+POST {{CivicReel.API_HostAddress}}/api/documents/analyze
+Content-Type: multipart/form-data; boundary=CivicReelBoundary
+
+--CivicReelBoundary
+Content-Disposition: form-data; name="file"; filename="notice.pdf"
+Content-Type: application/pdf
+
+< ./notice.pdf
+--CivicReelBoundary--
+
+###
+
+PUT {{CivicReel.API_HostAddress}}/api/documents/{{documentId}}/confirmation
+Content-Type: application/json
+
+{
+  "topic": "Chủ đề",
+  "objective": "Mục tiêu",
+  "primaryAudience": "Đối tượng chính",
+  "secondaryAudience": "Đối tượng phụ",
+  "coreMessage": "Thông điệp",
+  "callToAction": "Kêu gọi hành động",
+  "mandatoryInformation": [],
+  "unclearOrMissingInformation": [],
+  "evidence": []
+}

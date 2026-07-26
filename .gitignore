@@ -1,0 +1,15 @@
+.env
+
+backend/**/bin/
+backend/**/obj/
+backend/CivicReel.API/storage/
+
+frontend/node_modules/
+frontend/dist/
+frontend/.env
+
+tmp/
+*.log
+.superpowers/
+.agents/
+.codex/

@@ -1,0 +1,4 @@
+<Solution>
+  <Project Path="CivicReel.API.Tests/CivicReel.API.Tests.csproj" />
+  <Project Path="CivicReel.API/CivicReel.API.csproj" />
+</Solution>
