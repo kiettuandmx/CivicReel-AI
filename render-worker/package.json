@@ -8,6 +8,9 @@
     "typecheck": "tsc --noEmit",
     "studio": "remotion studio src/index.ts",
     "preflight": "tsx scripts/preflight-media.ts",
+    "render:scene-01": "remotion still src/index.ts CivicReelComposition out/scene-01.png --frame=75",
+    "render:scene-02": "remotion still src/index.ts CivicReelComposition out/scene-02.png --frame=225",
+    "render:scene-03": "remotion still src/index.ts CivicReelComposition out/scene-03.png --frame=375",
     "render": "remotion render src/index.ts CivicReelComposition out/civicreel-poc.mp4 --codec=h264",
     "verify:output": "tsx scripts/verify-output.ts"
   },
