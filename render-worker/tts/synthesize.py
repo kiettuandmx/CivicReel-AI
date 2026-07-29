@@ -1,5 +1,6 @@
 """Generate the three approved CivicReel narration WAVs and manifest."""
 
+import argparse
 import json
 import math
 from pathlib import Path
@@ -106,20 +107,45 @@ def synthesize_all(
     synthesizer: Any,
     audio_dir: Path,
 ) -> dict[str, Any]:
+    return synthesize_scenes(
+        plan,
+        voice,
+        synthesizer,
+        audio_dir,
+        scene_ids={scene.id for scene in plan.scenes},
+    )
+
+
+def synthesize_scenes(
+    plan: VideoPlan,
+    voice: str,
+    synthesizer: Any,
+    audio_dir: Path,
+    *,
+    scene_ids: set[str],
+) -> dict[str, Any]:
+    known_scene_ids = {scene.id for scene in plan.scenes}
+    unknown_scene_ids = scene_ids - known_scene_ids
+    if unknown_scene_ids:
+        raise AudioValidationError(
+            f"Unknown scene IDs: {', '.join(sorted(unknown_scene_ids))}"
+        )
+
     audio_dir.mkdir(parents=True, exist_ok=True)
     infos = []
     for index, scene in enumerate(plan.scenes, start=1):
         target = audio_dir / f"scene-{index:02d}.wav"
-        waveform = synthesizer.infer(
-            scene.narration,
-            voice=voice,
-            style=APPROVED_STYLE,
-        )
-        if waveform is None or len(waveform) == 0:
-            raise AudioValidationError(
-                f"VieNeu returned empty audio for {scene.id}"
+        if scene.id in scene_ids:
+            waveform = synthesizer.infer(
+                scene.narration,
+                voice=voice,
+                style=APPROVED_STYLE,
             )
-        synthesizer.save(waveform, target)
+            if waveform is None or len(waveform) == 0:
+                raise AudioValidationError(
+                    f"VieNeu returned empty audio for {scene.id}"
+                )
+            synthesizer.save(waveform, target)
         infos.append(inspect_wav(target))
 
     validate_scene_audio(infos)
@@ -137,10 +163,30 @@ def write_audio_manifest(manifest: dict[str, Any], path: Path) -> None:
 
 
 def main() -> None:
+    parser = argparse.ArgumentParser()
+    parser.add_argument(
+        "--scene",
+        action="append",
+        choices=("scene-01", "scene-02", "scene-03"),
+        dest="scene_ids",
+    )
+    arguments = parser.parse_args()
+
     plan = load_video_plan(VIDEO_PLAN_PATH)
     voice = load_selected_voice(SELECTED_VOICE_PATH)
     synthesizer = load_engine(MODEL_DIR)
-    manifest = synthesize_all(plan, voice, synthesizer, AUDIO_DIR)
+    selected_scene_ids = (
+        set(arguments.scene_ids)
+        if arguments.scene_ids
+        else {scene.id for scene in plan.scenes}
+    )
+    manifest = synthesize_scenes(
+        plan,
+        voice,
+        synthesizer,
+        AUDIO_DIR,
+        scene_ids=selected_scene_ids,
+    )
     write_audio_manifest(manifest, AUDIO_MANIFEST_PATH)
     for scene in manifest["scenes"]:
         print(

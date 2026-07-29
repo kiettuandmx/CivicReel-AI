@@ -67,9 +67,9 @@ def test_validate_scene_audio_requires_exactly_three_files(tmp_path):
         validate_scene_audio(infos)
 
 
-def test_validate_scene_audio_rejects_scene_over_five_seconds(tmp_path):
+def test_validate_scene_audio_rejects_scene_over_its_frame_budget(tmp_path):
     infos = [
-        inspect_wav(write_test_wav(tmp_path / "scene-1.wav", seconds=5.01)),
+        inspect_wav(write_test_wav(tmp_path / "scene-1.wav", seconds=4.51)),
         inspect_wav(write_test_wav(tmp_path / "scene-2.wav", seconds=1.0)),
         inspect_wav(write_test_wav(tmp_path / "scene-3.wav", seconds=1.0)),
     ]
@@ -78,10 +78,21 @@ def test_validate_scene_audio_rejects_scene_over_five_seconds(tmp_path):
         validate_scene_audio(infos)
 
 
+def test_validate_scene_audio_accepts_scene_three_up_to_six_seconds(tmp_path):
+    infos = [
+        inspect_wav(write_test_wav(tmp_path / "scene-1.wav", seconds=2.88)),
+        inspect_wav(write_test_wav(tmp_path / "scene-2.wav", seconds=3.36)),
+        inspect_wav(write_test_wav(tmp_path / "scene-3.wav", seconds=5.12)),
+    ]
+
+    validate_scene_audio(infos)
+
+
 def test_validate_scene_audio_rejects_total_over_fifteen_seconds(tmp_path):
     infos = [
-        inspect_wav(write_test_wav(tmp_path / f"scene-{index}.wav", seconds=5.0))
-        for index in range(3)
+        inspect_wav(write_test_wav(tmp_path / "scene-1.wav", seconds=4.5)),
+        inspect_wav(write_test_wav(tmp_path / "scene-2.wav", seconds=4.5)),
+        inspect_wav(write_test_wav(tmp_path / "scene-3.wav", seconds=6.0)),
     ]
     over_budget = list(infos)
     last = over_budget[-1]

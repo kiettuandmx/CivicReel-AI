@@ -17,7 +17,14 @@ def test_load_video_plan_returns_three_narrations():
         "scene-02",
         "scene-03",
     ]
-    assert all(scene.narration.strip() for scene in plan.scenes)
+    assert [scene.narration for scene in plan.scenes] == [
+        "Ma túy hủy hoại sức khỏe. Và cả tương lai.",
+        "Bản lĩnh là biết nói không, chủ động tránh xa ma túy.",
+        (
+            "Hãy bảo vệ bản thân và bạn bè. "
+            "Gặp nguy cơ, hãy tìm người đáng tin cậy."
+        ),
+    ]
     assert plan.fps == 30
 
 

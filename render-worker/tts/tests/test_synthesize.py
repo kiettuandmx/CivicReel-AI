@@ -1,3 +1,4 @@
+import hashlib
 import json
 from pathlib import Path
 
@@ -11,6 +12,7 @@ from tts.synthesize import (
     SelectedVoiceError,
     load_selected_voice,
     synthesize_all,
+    synthesize_scenes,
     write_audio_manifest,
 )
 
@@ -25,10 +27,12 @@ class FakeSynthesizer:
     def __init__(self, seconds_by_scene, *, unreadable=False):
         self.seconds_by_scene = iter(seconds_by_scene)
         self.unreadable = unreadable
+        self.infer_texts = []
 
-    def infer(self, _text, *, voice, style):
+    def infer(self, text, *, voice, style):
         assert voice == "Quang Sơn"
         assert style == "tu_nhien"
+        self.infer_texts.append(text)
         seconds = next(self.seconds_by_scene)
         if seconds is None:
             return np.array([], dtype=np.float32)
@@ -111,14 +115,14 @@ def test_synthesize_rejects_unreadable_wav(tmp_path):
         synthesize_all(PLAN, "Quang Sơn", fake, tmp_path)
 
 
-def test_synthesize_rejects_scene_over_five_seconds_without_trimming(tmp_path):
-    fake = FakeSynthesizer([5.01, 1.0, 1.0])
+def test_synthesize_rejects_scene_over_frame_budget_without_trimming(tmp_path):
+    fake = FakeSynthesizer([4.51, 1.0, 1.0])
 
     with pytest.raises(AudioValidationError, match="scene-01.wav"):
         synthesize_all(PLAN, "Quang Sơn", fake, tmp_path)
 
     info = inspect_wav(tmp_path / "scene-01.wav")
-    assert info.duration_seconds == pytest.approx(5.01)
+    assert info.duration_seconds == pytest.approx(4.51)
 
 
 def test_synthesize_rejects_total_over_fifteen_seconds(tmp_path):
@@ -140,3 +144,39 @@ def test_write_audio_manifest_serializes_validated_result(tmp_path):
     write_audio_manifest(manifest, manifest_path)
 
     assert json.loads(manifest_path.read_text(encoding="utf-8")) == manifest
+
+
+def test_synthesize_selected_scenes_preserves_scene_02_bytes(tmp_path):
+    synthesize_all(
+        PLAN,
+        "Quang Sơn",
+        FakeSynthesizer([1.0, 2.0, 3.0]),
+        tmp_path,
+    )
+    scene_02_path = tmp_path / "scene-02.wav"
+    scene_02_hash_before = hashlib.sha256(scene_02_path.read_bytes()).hexdigest()
+    selective = FakeSynthesizer([1.5, 2.5])
+
+    manifest = synthesize_scenes(
+        PLAN,
+        "Quang Sơn",
+        selective,
+        tmp_path,
+        scene_ids={"scene-01", "scene-03"},
+    )
+
+    assert selective.infer_texts == [
+        "Ma túy hủy hoại sức khỏe. Và cả tương lai.",
+        (
+            "Hãy bảo vệ bản thân và bạn bè. "
+            "Gặp nguy cơ, hãy tìm người đáng tin cậy."
+        ),
+    ]
+    assert hashlib.sha256(scene_02_path.read_bytes()).hexdigest() == (
+        scene_02_hash_before
+    )
+    assert [item["durationInFrames"] for item in manifest["scenes"]] == [
+        45,
+        60,
+        75,
+    ]

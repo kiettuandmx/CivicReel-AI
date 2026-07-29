@@ -8,8 +8,12 @@ import soundfile as sf
 
 
 EXPECTED_SAMPLE_RATE = 48_000
-MAX_SCENE_SECONDS = 5.0
 MAX_TOTAL_SECONDS = 15.0
+SCENE_FRAME_BUDGETS = (135, 135, 180)
+COMPOSITION_FPS = 30
+SCENE_SECOND_BUDGETS = tuple(
+    frame_budget / COMPOSITION_FPS for frame_budget in SCENE_FRAME_BUDGETS
+)
 
 
 class AudioValidationError(ValueError):
@@ -67,9 +71,14 @@ def validate_scene_audio(infos: list[WavInfo]) -> None:
             f"Audio exceeds 15-second total budget: {total_seconds:.3f}s"
         )
 
-    for info in infos:
-        if info.duration_seconds > MAX_SCENE_SECONDS:
+    for info, frame_budget, second_budget in zip(
+        infos,
+        SCENE_FRAME_BUDGETS,
+        SCENE_SECOND_BUDGETS,
+        strict=True,
+    ):
+        if info.duration_seconds > second_budget:
             raise AudioValidationError(
-                f"Audio exceeds 5-second scene budget: "
+                f"Audio exceeds {frame_budget}-frame scene budget: "
                 f"{info.path.name}={info.duration_seconds:.3f}s"
             )

@@ -10,7 +10,7 @@
     "revision": "75ff82a72f54d55ed389e1eeb12041d3c4bac7d4",
     "backend": "onnx-cpu-int8"
   },
-  "totalDurationSeconds": 10.56,
+  "totalDurationSeconds": 11.36,
   "scenes": [
     {
       "id": "scene-01",
@@ -29,8 +29,8 @@
     {
       "id": "scene-03",
       "file": "audio/scene-03.wav",
-      "durationSeconds": 4.32,
-      "durationInFrames": 130,
+      "durationSeconds": 5.12,
+      "durationInFrames": 154,
       "sampleRate": 48000
     }
   ]
