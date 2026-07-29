@@ -1,0 +1,8 @@
+{
+  "repository": "pnnbao-ump/VieNeu-TTS-v3-Turbo",
+  "revision": "75ff82a72f54d55ed389e1eeb12041d3c4bac7d4",
+  "backend": "onnx",
+  "device": "cpu",
+  "precision": "int8",
+  "sampleRate": 48000
+}

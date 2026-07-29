@@ -6,4 +6,7 @@ public/videos/*.mp4
 public/music/*.mp3
 tts/.models/
 tts/.venv/
+__pycache__/
+*.pyc
+.pytest_cache/
 out/
