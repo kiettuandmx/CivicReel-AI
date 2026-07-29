@@ -1,0 +1,18 @@
+{
+  "video": {
+    "sourcePage": "https://www.pexels.com/video/students-studying-inside-the-campus-7969378/",
+    "author": "George Pak",
+    "localFile": "public/videos/students-campus.mp4"
+  },
+  "image": {
+    "sourcePage": "https://www.pexels.com/photo/group-of-students-in-uniforms-standing-in-hallway-32165216/",
+    "author": "Green odette",
+    "localFile": "public/images/young-students.jpg"
+  },
+  "music": {
+    "sourcePage": "https://mixkit.co/free-stock-music/corporate-music/",
+    "track": "Raising Me Higher",
+    "author": "Ahjay Stelino",
+    "localFile": "public/music/raising-me-higher.mp3"
+  }
+}

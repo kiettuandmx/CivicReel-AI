@@ -1,0 +1,12 @@
+node_modules/
+public/audio/*.wav
+public/audio/voice-samples/
+public/images/*.jpg
+public/videos/*.mp4
+public/music/*.mp3
+tts/.models/
+tts/.venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+out/

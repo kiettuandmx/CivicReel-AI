@@ -1,0 +1,58 @@
+{
+  "version": 1,
+  "document": {
+    "documentId": "6295593d-7226-455c-9e6a-f0d24a4167f8",
+    "status": "Confirmed",
+    "topic": "Phòng, chống tác hại của ma túy",
+    "audience": ["Học sinh", "Sinh viên"]
+  },
+  "composition": {
+    "id": "CivicReelComposition",
+    "width": 1080,
+    "height": 1920,
+    "fps": 30,
+    "durationInFrames": 450
+  },
+  "scenes": [
+    {
+      "id": "scene-01",
+      "fromFrame": 0,
+      "durationInFrames": 135,
+      "media": {"type": "video", "src": "videos/students-campus.mp4"},
+      "narration": "Ma túy hủy hoại sức khỏe. Và cả tương lai.",
+      "captions": [
+        {"text": "Ma túy hủy hoại sức khỏe và tương lai.", "keywords": ["sức khỏe", "tương lai"]}
+      ],
+      "titleLines": ["ĐỪNG ĐÁNH ĐỔI TƯƠNG LAI"]
+    },
+    {
+      "id": "scene-02",
+      "fromFrame": 135,
+      "durationInFrames": 135,
+      "media": {"type": "image", "src": "images/young-students.jpg"},
+      "narration": "Bản lĩnh là biết nói không, chủ động tránh xa ma túy.",
+      "captions": [
+        {"text": "Bản lĩnh là biết nói không,", "keywords": ["Bản lĩnh", "nói không"]},
+        {"text": "chủ động tránh xa ma túy.", "keywords": ["tránh xa"]}
+      ],
+      "titleLines": ["Bản lĩnh không phải là dám thử.", "Bản lĩnh là biết nói không."]
+    },
+    {
+      "id": "scene-03",
+      "fromFrame": 270,
+      "durationInFrames": 180,
+      "media": {"type": "motion-graphic", "symbols": ["shield", "friends", "support"]},
+      "narration": "Hãy bảo vệ bản thân và bạn bè. Gặp nguy cơ, hãy tìm người đáng tin cậy.",
+      "captions": [
+        {"text": "Hãy bảo vệ bản thân, bạn bè", "keywords": ["bảo vệ"]},
+        {"text": "và tìm người tin cậy khi gặp nguy cơ.", "keywords": ["người tin cậy"]}
+      ],
+      "titleLines": ["CHỦ ĐỘNG TRÁNH XA MA TÚY"],
+      "footer": "Vì sức khỏe • Vì tương lai • Vì cộng đồng"
+    }
+  ],
+  "music": {
+    "src": "music/raising-me-higher.mp3",
+    "volume": 0.12
+  }
+}
