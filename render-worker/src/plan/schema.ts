@@ -98,3 +98,45 @@ export const VideoPlanSchema = BaseVideoPlanSchema.superRefine(
 );
 
 export type VideoPlan = z.infer<typeof VideoPlanSchema>;
+
+const AudioSceneSchema = z
+  .object({
+    id: z.enum(['scene-01', 'scene-02', 'scene-03']),
+    file: z.enum([
+      'audio/scene-01.wav',
+      'audio/scene-02.wav',
+      'audio/scene-03.wav',
+    ]),
+    durationSeconds: z.number().positive().max(5),
+    durationInFrames: z.number().int().positive().max(150),
+    sampleRate: z.literal(48000),
+  })
+  .strict();
+
+export const AudioManifestSchema = z
+  .object({
+    version: z.literal(1),
+    sampleRate: z.literal(48000),
+    voice: z.string().trim().min(1),
+    style: z.literal('tu_nhien'),
+    model: z
+      .object({
+        package: z.literal('vieneu'),
+        packageVersion: z.literal('3.2.3'),
+        repository: z.literal('pnnbao-ump/VieNeu-TTS-v3-Turbo'),
+        revision: z.literal(
+          '75ff82a72f54d55ed389e1eeb12041d3c4bac7d4',
+        ),
+        backend: z.literal('onnx-cpu-int8'),
+      })
+      .strict(),
+    totalDurationSeconds: z.number().positive().max(15),
+    scenes: z.tuple([
+      AudioSceneSchema,
+      AudioSceneSchema,
+      AudioSceneSchema,
+    ]),
+  })
+  .strict();
+
+export type AudioManifest = z.infer<typeof AudioManifestSchema>;

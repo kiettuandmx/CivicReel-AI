@@ -1,0 +1,37 @@
+{
+  "version": 1,
+  "sampleRate": 48000,
+  "voice": "Quang Sơn",
+  "style": "tu_nhien",
+  "model": {
+    "package": "vieneu",
+    "packageVersion": "3.2.3",
+    "repository": "pnnbao-ump/VieNeu-TTS-v3-Turbo",
+    "revision": "75ff82a72f54d55ed389e1eeb12041d3c4bac7d4",
+    "backend": "onnx-cpu-int8"
+  },
+  "totalDurationSeconds": 10.56,
+  "scenes": [
+    {
+      "id": "scene-01",
+      "file": "audio/scene-01.wav",
+      "durationSeconds": 2.88,
+      "durationInFrames": 87,
+      "sampleRate": 48000
+    },
+    {
+      "id": "scene-02",
+      "file": "audio/scene-02.wav",
+      "durationSeconds": 3.36,
+      "durationInFrames": 101,
+      "sampleRate": 48000
+    },
+    {
+      "id": "scene-03",
+      "file": "audio/scene-03.wav",
+      "durationSeconds": 4.32,
+      "durationInFrames": 130,
+      "sampleRate": 48000
+    }
+  ]
+}
